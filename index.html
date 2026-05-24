@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashen Crown</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=MedievalSharp&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #050507;
+            color: #d1d1d1;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow: hidden;
+        }
+        .font-medieval { font-family: 'MedievalSharp', cursive; }
+        .font-cinzel { font-family: 'Cinzel', serif; }
+        
+        /* Hammered Iron Texture effect */
+        .hammered-iron {
+          background: linear-gradient(135deg, #1f1f1f 0%, #3d3d3d 50%, #1a1a1a 100%);
+          position: relative;
+        }
+        .hammered-iron::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background-image: url('https://www.transparenttextures.com/patterns/dark-leather.png');
+          opacity: 0.4;
+          mix-blend-mode: multiply;
+        }
+
+        /* Hero Card Effect */
+        .hero-card {
+          position: relative;
+          overflow: hidden;
+          transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .hero-card::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 40%);
+          pointer-events: none;
+        }
+        .hero-card:hover {
+          transform: translateY(-5px);
+          border-color: rgba(255, 255, 255, 0.3);
+          box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Lightning Active Border */
+        @keyframes lightningBorder {
+          0% { border-color: rgba(96, 165, 250, 0.2); box-shadow: 0 0 5px rgba(96, 165, 250, 0.2); }
+          50% { border-color: rgba(255, 255, 255, 0.8); box-shadow: 0 0 15px rgba(255, 255, 255, 0.6); }
+          55% { border-color: rgba(96, 165, 250, 0.8); box-shadow: 0 0 20px rgba(96, 165, 250, 0.8); }
+          100% { border-color: rgba(96, 165, 250, 0.2); box-shadow: 0 0 5px rgba(96, 165, 250, 0.2); }
+        }
+        .lightning-active {
+          animation: lightningBorder 0.2s infinite;
+          border-width: 1px;
+        }
+
+        /* Mist Animation */
+        @keyframes mistMove {
+          0% { background-position: 0% 0%; opacity: 0.2; }
+          100% { background-position: 100% 100%; opacity: 0.4; }
+        }
+        .mist-overlay {
+          background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png'), radial-gradient(circle, rgba(20,20,30,0.8) 0%, rgba(0,0,0,1) 100%);
+          animation: mistMove 20s linear infinite;
+          background-size: 200% 200%;
+        }
+
+        /* Dice Shake Animation */
+        @keyframes diceShake {
+          0% { transform: translate(0, 0) rotate(0deg); }
+          25% { transform: translate(2px, -2px) rotate(5deg); }
+          50% { transform: translate(-2px, 2px) rotate(-5deg); }
+          75% { transform: translate(2px, 2px) rotate(5deg); }
+          100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        .animate-dice-shake {
+          animation: diceShake 0.1s infinite;
+        }
+
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+          animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @layer utilities {
+          .token-3d {
+            box-shadow: 
+              inset 0 4px 6px rgba(255,255,255,0.1),
+              inset 0 -4px 6px rgba(0,0,0,0.6),
+              0 15px 25px rgba(0,0,0,0.8);
+          }
+          .jagged-obsidian {
+            clip-path: polygon(50% 0%, 90% 10%, 100% 50%, 90% 90%, 50% 100%, 10% 90%, 0% 50%, 10% 10%);
+          }
+          .jagged-flaming {
+            clip-path: polygon(50% 0%, 100% 15%, 85% 50%, 100% 85%, 50% 100%, 0% 85%, 15% 50%, 0% 15%);
+          }
+          .grimdark-filter {
+            filter: contrast(1.3) brightness(0.85) saturate(1.2) sepia(0.05);
+          }
+          .white-flash {
+            filter: brightness(5) contrast(0) !important;
+          }
+        }
+
+        /* Custom Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+          width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+          background: rgba(0, 0, 0, 0.2);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+          background: rgba(185, 28, 28, 0.3);
+          border-radius: 10px;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "framer-motion": "https://esm.sh/framer-motion@^11.11.11"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
